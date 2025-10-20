@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  /* Light theme: white background and black text */
+  --bg-start: #ffffff;
+  --bg-end: #ffffff;
+  --text: #000000;
+  /* Container slightly off-white with subtle border and soft shadow */
+  --container-bg: #ffffff;
+  --shadow-color: rgba(2, 6, 23, 0.06);
+  --title: #000000;
+  --title-shadow: rgba(0, 0, 0, 0.06);
+  --input-bg: #f3f4f6;
+  --muted: #555555;
+  /* Accent colors (darker for contrast on white) */
+  --accent: #0ea5a4; /* teal */
+  --accent-text: #ffffff;
+  --accent-hover: #38bdbb;
+  --item-bg: #fbfdfe;
+  --edit-bg: #ffd7a6;
+  --edit-text: #2c1600;
+  --delete-bg: #ff6b8a;
+  --delete-text: #ffffff;
+  --complete-bg: #3b82f6;
+  --complete-text: #ffffff;
+  --footer: #666666;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.todo-container {
+  background: var(--container-bg);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(2,6,23,0.06);
+  box-shadow: 0 6px 18px var(--shadow-color);
+  width: 90%;
+  max-width: 600px;
+}
+
+.app-title {
+  text-align: center;
+  color: var(--title);
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px var(--title-shadow);
+}
+
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-section input, .input-section button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+#task-input {
+  flex: 1;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(2,6,23,0.06);
+  padding-left: 12px;
+}
+
+#task-date {
+  background: var(--input-bg);
+  color: var(--muted);
+  border: 1px solid rgba(2,6,23,0.06);
+}
+
+#add-btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#add-btn:hover {
+  background: var(--accent-hover);
+}
+
+.task-list {
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--item-bg);
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.task-item.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.task-buttons button {
+  margin-left: 10px;
+  border: 1px solid rgba(2,6,23,0.06);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.edit-btn {
+  background: var(--edit-bg);
+  color: var(--edit-text);
+}
+
+.delete-btn {
+  background: var(--delete-bg);
+  color: var(--delete-text);
+}
+
+.complete-btn {
+  background: var(--complete-bg);
+  color: var(--complete-text);
+}
+
+.task-buttons button:hover {
+  transform: scale(1.05);
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: var(--footer);
+}
